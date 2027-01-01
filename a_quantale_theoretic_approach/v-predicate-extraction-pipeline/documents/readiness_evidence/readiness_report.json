@@ -1,0 +1,442 @@
+{
+  "contract_version": "v-predicate/1",
+  "determinism": {
+    "files": {
+      "V_CASL_Facts.metta": {
+        "matches": true,
+        "run_1_sha256": "c43bf0a2046e104060260ad80363fd317ae1de197f55780099ee0ed357aeb9e2",
+        "run_2_sha256": "c43bf0a2046e104060260ad80363fd317ae1de197f55780099ee0ed357aeb9e2"
+      },
+      "V_PropertyWorldKB.metta": {
+        "matches": true,
+        "run_1_sha256": "43ee8dcbd7548300db430a9f851e9e897654cb09b67c44089563e762d87645ba",
+        "run_2_sha256": "43ee8dcbd7548300db430a9f851e9e897654cb09b67c44089563e762d87645ba"
+      },
+      "canonical_records.jsonl": {
+        "matches": true,
+        "run_1_sha256": "0d994ab4e66147e9dd9249d7c9f6fe34f3748ce0be9979835f3dfc67f948e375",
+        "run_2_sha256": "0d994ab4e66147e9dd9249d7c9f6fe34f3748ce0be9979835f3dfc67f948e375"
+      },
+      "quality_report.json": {
+        "matches": true,
+        "run_1_sha256": "be223ec303758226fe7055c58df4f4d1224df4a364bbec512441a821bff948e5",
+        "run_2_sha256": "be223ec303758226fe7055c58df4f4d1224df4a364bbec512441a821bff948e5"
+      }
+    },
+    "verified": true
+  },
+  "domain_checks": {
+    "all_passed": true,
+    "checks": [
+      {
+        "description": "OpenMath algebraic group operations emitted",
+        "domain": "mathematics",
+        "matched_records": 1,
+        "min_matches": 1,
+        "passed": true,
+        "probe_id": "mathematics_openmath_group_operation",
+        "source": "openmath"
+      },
+      {
+        "description": "OpenMath algebraic operation signatures emitted",
+        "domain": "mathematics",
+        "matched_records": 1,
+        "min_matches": 1,
+        "passed": true,
+        "probe_id": "mathematics_openmath_operation_signature",
+        "source": "openmath"
+      },
+      {
+        "description": "OpenMath algebraic predicates emitted",
+        "domain": "mathematics",
+        "matched_records": 3,
+        "min_matches": 1,
+        "passed": true,
+        "probe_id": "mathematics_openmath_group_predicate",
+        "source": "openmath"
+      },
+      {
+        "description": "OpenMath equational group axioms emitted",
+        "domain": "mathematics",
+        "matched_records": 5,
+        "min_matches": 1,
+        "passed": true,
+        "probe_id": "mathematics_openmath_group_axiom",
+        "source": "openmath"
+      },
+      {
+        "description": "GO bioenergetics proton-transport process property emitted (GO:0015986)",
+        "domain": "biology",
+        "matched_records": 1,
+        "min_matches": 1,
+        "passed": true,
+        "probe_id": "biology_go_atp_process",
+        "source": "gene_ontology"
+      },
+      {
+        "description": "GO cellular component property declared in structural_composition",
+        "domain": "biology",
+        "matched_records": 1,
+        "min_matches": 1,
+        "passed": true,
+        "probe_id": "biology_go_membrane_structural_property",
+        "source": "gene_ontology"
+      },
+      {
+        "description": "GO cellular component cross-perspective mapping to spatial_context world",
+        "domain": "biology",
+        "matched_records": 33576,
+        "min_matches": 1,
+        "passed": true,
+        "probe_id": "biology_go_cross_perspective_membrane",
+        "source": "gene_ontology"
+      },
+      {
+        "description": "ChEBI phenol taxonomic sort emitted",
+        "domain": "chemistry",
+        "matched_records": 1,
+        "min_matches": 1,
+        "passed": true,
+        "probe_id": "chemistry_chebi_phenol_taxonomy",
+        "source": "chebi"
+      },
+      {
+        "description": "ChEBI phenol chemical_state property emitted under state_lifecycle",
+        "domain": "chemistry",
+        "matched_records": 1,
+        "min_matches": 1,
+        "passed": true,
+        "probe_id": "chemistry_chebi_phenol_chemical_state",
+        "source": "chebi"
+      },
+      {
+        "description": "WordNet computer taxonomic sort emitted",
+        "domain": "commonsense",
+        "matched_records": 1,
+        "min_matches": 1,
+        "passed": true,
+        "probe_id": "commonsense_wordnet_computer_taxonomic",
+        "source": "wordnet"
+      },
+      {
+        "description": "WordNet computer compositional meronym predicate emitted",
+        "domain": "commonsense",
+        "matched_records": 10,
+        "min_matches": 1,
+        "passed": true,
+        "probe_id": "commonsense_wordnet_computer_meronym",
+        "source": "wordnet"
+      },
+      {
+        "description": "WordNet heuristic possible worlds tagged generated with bounded confidence <= 0.85",
+        "domain": "commonsense",
+        "matched_records": 239237,
+        "min_matches": 1,
+        "passed": true,
+        "probe_id": "commonsense_wordnet_generated_world_bounded",
+        "source": "wordnet"
+      },
+      {
+        "description": "ConceptNet commonsense relational predicates emitted with canonical provenance",
+        "domain": "commonsense",
+        "matched_records": 120142,
+        "min_matches": 1,
+        "passed": true,
+        "probe_id": "commonsense_conceptnet_predicate",
+        "source": "conceptnet"
+      }
+    ],
+    "checks_count": 13
+  },
+  "failures": [],
+  "integration_ready": true,
+  "limitations": [
+    "PathMap Rust compilation, radix-256 shard indexing, and FFI query benchmarks remain isolated under Objective 1 KR 1 (out of scope for Issue #116).",
+    "ChebiAdapter production URI targets chebi_lite.obo, which provides full chemical taxonomy (is_a) and chemical_state worlds while omitting chebi.obo relationship stanzas (e.g. has_part, has_role) exercised in bundled fixtures.",
+    "OpenMathAdapter targets the group1.ocd Content Dictionary (monoids/groups); additional OpenMath CDs require registering extra CD URLs.",
+    "WordNetAdapter defaults to curated seed concepts unless full_traversal=True (--full-wordnet) is enabled for exhaustive noun-synset traversal (~82k synsets in WordNet 3.0).",
+    "ConceptNet 5.7.0 full assertion dump contains ~34M rows (~475MB gzipped); scheduled weekly CI bounds ConceptNet or total runtime via workflow inputs to stay well under runner limits while reporting exact evaluated vs raw dataset sizes."
+  ],
+  "mode": "full_scale_production",
+  "pin_verification": {
+    "checked_sources": 5,
+    "enabled": true,
+    "pin_mismatch_detected": false,
+    "sources": {
+      "chebi": {
+        "actual_sha256": "ee66a5e6d0ea3b183a477e062e7de7d6f598e1cc2848751385f956af739a9024",
+        "expected_sha256": "ee66a5e6d0ea3b183a477e062e7de7d6f598e1cc2848751385f956af739a9024",
+        "provenance_type": "cached",
+        "status": "MATCHED",
+        "uri": "https://ftp.ebi.ac.uk/pub/databases/chebi/ontology/chebi_lite.obo",
+        "version": "chebi/258"
+      },
+      "conceptnet": {
+        "actual_sha256": "accd65fe94038584295574ddc26e1500c1919c8c4532bf771811cafd0948af7e",
+        "expected_sha256": "accd65fe94038584295574ddc26e1500c1919c8c4532bf771811cafd0948af7e",
+        "provenance_type": "cached",
+        "status": "MATCHED",
+        "uri": "https://s3.amazonaws.com/conceptnet/downloads/2019/edges/conceptnet-assertions-5.7.0.csv.gz",
+        "version": "5.7.0"
+      },
+      "gene_ontology": {
+        "actual_sha256": "5fcf9436e68ab1e3056a7e023b35da11c07f982f33cfd2c9c8ed60dd338e576b",
+        "expected_sha256": "5fcf9436e68ab1e3056a7e023b35da11c07f982f33cfd2c9c8ed60dd338e576b",
+        "provenance_type": "cached",
+        "status": "MATCHED",
+        "uri": "http://current.geneontology.org/ontology/go.obo",
+        "version": "releases/2026-11-30"
+      },
+      "openmath": {
+        "actual_sha256": "ca83cbb31291be094651a78122a302db38e0c37f9c1b93cd174ef3581f11357b",
+        "expected_sha256": "ca83cbb31291be094651a78122a302db38e0c37f9c1b93cd174ef3581f11357b",
+        "provenance_type": "cached",
+        "status": "MATCHED",
+        "uri": "https://www.openmath.org/cd/group1.ocd",
+        "version": "2.0"
+      },
+      "wordnet": {
+        "actual_sha256": "cbda5ea6eef7f36a97a43d4a75f85e07fccbb4f23657d27b4ccbc93e2646ab59",
+        "expected_sha256": "cbda5ea6eef7f36a97a43d4a75f85e07fccbb4f23657d27b4ccbc93e2646ab59",
+        "provenance_type": "cached",
+        "status": "MATCHED",
+        "uri": "https://raw.githubusercontent.com/nltk/nltk_data/gh-pages/packages/corpora/wordnet.zip",
+        "version": "3.0"
+      }
+    }
+  },
+  "report_version": "readiness-report/1",
+  "runs": {
+    "run_1": {
+      "audit_validation": {
+        "error_count": 0,
+        "errors": [],
+        "status": "PASSED"
+      },
+      "cross_perspective_mappings": {
+        "cross_perspective_count": 37903,
+        "equal_perspective_count": 1023633,
+        "pairs": {
+          "behavioral_process->spatial_context": 23758,
+          "functional_use->functional_use": 366707,
+          "functional_use->spatial_context": 10062,
+          "state_lifecycle->state_lifecycle": 656874,
+          "structural_composition->spatial_context": 4083,
+          "structural_composition->structural_composition": 52
+        },
+        "total_property_world_mappings": 1061536
+      },
+      "elapsed_seconds": 667.2803,
+      "generation": "readiness-run-1-e9598fca",
+      "manifest_path": "/var/tmp/readiness_full_eval/run_1/generations/readiness-run-1-e9598fca/run_manifest.json",
+      "output_sizes": {
+        "files": {
+          "V_CASL_Facts.metta": 404981005,
+          "V_PropertyWorldKB.metta": 740832446,
+          "canonical_records.jsonl": 1480162676,
+          "quality_report.json": 8233,
+          "run_manifest.json": 7073
+        },
+        "total_output_bytes": 2625991433
+      },
+      "peak_rss_kib": 471156,
+      "quality_report_path": "/var/tmp/readiness_full_eval/run_1/generations/readiness-run-1-e9598fca/quality_report.json",
+      "quality_summary": {
+        "accepted_facts": 2483086,
+        "duplicate_conflicts": 0,
+        "duplicates_deduplicated": 1,
+        "rejected_facts": 0,
+        "stale_sources_count": 0,
+        "unresolved_references": 0
+      },
+      "source_counts": {
+        "chebi": {
+          "casl_facts": 410062,
+          "jsonl_facts": 1285894,
+          "normalized_records": 1285894,
+          "property_world_facts": 875832,
+          "raw_records": 1285894
+        },
+        "conceptnet": {
+          "casl_facts": 350279,
+          "jsonl_facts": 358712,
+          "normalized_records": 358712,
+          "property_world_facts": 8433,
+          "raw_records": 358712
+        },
+        "gene_ontology": {
+          "casl_facts": 73159,
+          "jsonl_facts": 148965,
+          "normalized_records": 148965,
+          "property_world_facts": 75806,
+          "raw_records": 148965
+        },
+        "openmath": {
+          "casl_facts": 15,
+          "jsonl_facts": 80,
+          "normalized_records": 80,
+          "property_world_facts": 65,
+          "raw_records": 80
+        },
+        "wordnet": {
+          "casl_facts": 83491,
+          "jsonl_facts": 689435,
+          "normalized_records": 689435,
+          "property_world_facts": 605944,
+          "raw_records": 689436
+        }
+      },
+      "summary": {
+        "total_casl_facts": 917006,
+        "total_jsonl_facts": 2483086,
+        "total_normalized_records": 2483086,
+        "total_property_world_facts": 1566080,
+        "total_raw_records": 2483087
+      }
+    },
+    "run_2": {
+      "audit_validation": {
+        "error_count": 0,
+        "errors": [],
+        "status": "PASSED"
+      },
+      "cross_perspective_mappings": {
+        "cross_perspective_count": 37903,
+        "equal_perspective_count": 1023633,
+        "pairs": {
+          "behavioral_process->spatial_context": 23758,
+          "functional_use->functional_use": 366707,
+          "functional_use->spatial_context": 10062,
+          "state_lifecycle->state_lifecycle": 656874,
+          "structural_composition->spatial_context": 4083,
+          "structural_composition->structural_composition": 52
+        },
+        "total_property_world_mappings": 1061536
+      },
+      "elapsed_seconds": 619.6441,
+      "generation": "readiness-run-2-e9598fca",
+      "manifest_path": "/var/tmp/readiness_full_eval/run_2/generations/readiness-run-2-e9598fca/run_manifest.json",
+      "output_sizes": {
+        "files": {
+          "V_CASL_Facts.metta": 404981005,
+          "V_PropertyWorldKB.metta": 740832446,
+          "canonical_records.jsonl": 1480162676,
+          "quality_report.json": 8233,
+          "run_manifest.json": 7073
+        },
+        "total_output_bytes": 2625991433
+      },
+      "peak_rss_kib": 471668,
+      "quality_report_path": "/var/tmp/readiness_full_eval/run_2/generations/readiness-run-2-e9598fca/quality_report.json",
+      "quality_summary": {
+        "accepted_facts": 2483086,
+        "duplicate_conflicts": 0,
+        "duplicates_deduplicated": 1,
+        "rejected_facts": 0,
+        "stale_sources_count": 0,
+        "unresolved_references": 0
+      },
+      "source_counts": {
+        "chebi": {
+          "casl_facts": 410062,
+          "jsonl_facts": 1285894,
+          "normalized_records": 1285894,
+          "property_world_facts": 875832,
+          "raw_records": 1285894
+        },
+        "conceptnet": {
+          "casl_facts": 350279,
+          "jsonl_facts": 358712,
+          "normalized_records": 358712,
+          "property_world_facts": 8433,
+          "raw_records": 358712
+        },
+        "gene_ontology": {
+          "casl_facts": 73159,
+          "jsonl_facts": 148965,
+          "normalized_records": 148965,
+          "property_world_facts": 75806,
+          "raw_records": 148965
+        },
+        "openmath": {
+          "casl_facts": 15,
+          "jsonl_facts": 80,
+          "normalized_records": 80,
+          "property_world_facts": 65,
+          "raw_records": 80
+        },
+        "wordnet": {
+          "casl_facts": 83491,
+          "jsonl_facts": 689435,
+          "normalized_records": 689435,
+          "property_world_facts": 605944,
+          "raw_records": 689436
+        }
+      },
+      "summary": {
+        "total_casl_facts": 917006,
+        "total_jsonl_facts": 2483086,
+        "total_normalized_records": 2483086,
+        "total_property_world_facts": 1566080,
+        "total_raw_records": 2483087
+      }
+    }
+  },
+  "scope": {
+    "deterministic": true,
+    "download": true,
+    "five_canonical_sources": true,
+    "pins_verified": true,
+    "required_probes": true,
+    "unbounded": true,
+    "wordnet_full_traversal": true
+  },
+  "source_lineage": {
+    "chebi": {
+      "byte_size": 55513750,
+      "license": "CC-BY-4.0",
+      "provenance_type": "cached",
+      "sha256_checksum": "ee66a5e6d0ea3b183a477e062e7de7d6f598e1cc2848751385f956af739a9024",
+      "source_name": "chebi",
+      "uri": "https://ftp.ebi.ac.uk/pub/databases/chebi/ontology/chebi_lite.obo",
+      "version": "chebi/258"
+    },
+    "conceptnet": {
+      "byte_size": 497963447,
+      "license": "CC-BY-SA-4.0",
+      "provenance_type": "cached",
+      "sha256_checksum": "accd65fe94038584295574ddc26e1500c1919c8c4532bf771811cafd0948af7e",
+      "source_name": "conceptnet",
+      "uri": "https://s3.amazonaws.com/conceptnet/downloads/2019/edges/conceptnet-assertions-5.7.0.csv.gz",
+      "version": "5.7.0"
+    },
+    "gene_ontology": {
+      "byte_size": 36452764,
+      "license": "CC-BY-4.0",
+      "provenance_type": "cached",
+      "sha256_checksum": "5fcf9436e68ab1e3056a7e023b35da11c07f982f33cfd2c9c8ed60dd338e576b",
+      "source_name": "gene_ontology",
+      "uri": "http://current.geneontology.org/ontology/go.obo",
+      "version": "releases/2026-11-30"
+    },
+    "openmath": {
+      "byte_size": 16459,
+      "license": "OpenMath-2.0",
+      "provenance_type": "cached",
+      "sha256_checksum": "ca83cbb31291be094651a78122a302db38e0c37f9c1b93cd174ef3581f11357b",
+      "source_name": "openmath",
+      "uri": "https://www.openmath.org/cd/group1.ocd",
+      "version": "2.0"
+    },
+    "wordnet": {
+      "byte_size": 10775600,
+      "license": "WordNet-3.0",
+      "provenance_type": "cached",
+      "sha256_checksum": "cbda5ea6eef7f36a97a43d4a75f85e07fccbb4f23657d27b4ccbc93e2646ab59",
+      "source_name": "wordnet",
+      "uri": "https://raw.githubusercontent.com/nltk/nltk_data/gh-pages/packages/corpora/wordnet.zip",
+      "version": "3.0"
+    }
+  },
+  "status": "PASSED"
+}

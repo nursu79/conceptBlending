@@ -1361,12 +1361,109 @@ class TestReadinessEvaluation(unittest.TestCase):
         self.assertIn("--download", wf_text)
         self.assertIn("upload-artifact", wf_text)
         self.assertNotIn("torch", wf_text.lower())
+        timeout_match = re.search(r"timeout-minutes:\s*(\d+)", wf_text)
+        self.assertIsNotNone(timeout_match, "Expected explicit timeout-minutes in full-scale workflow")
+        timeout_mins = int(timeout_match.group(1))
+        self.assertGreaterEqual(timeout_mins, 240, "Workflow timeout must exceed ~3.2h measured repeat with margin")
+        self.assertLessEqual(timeout_mins, 360, "Workflow timeout must fit GitHub runner 360-minute limit")
+        for expected_token in (
+            "run_1/current/quality_report.json",
+            "run_1/current/run_manifest.json",
+            "run_2/current/quality_report.json",
+            "run_2/current/run_manifest.json",
+            "run_1_quality_report.json",
+            "run_1_run_manifest.json",
+            "run_2_quality_report.json",
+            "run_2_run_manifest.json",
+            "readiness_report.json",
+            "readiness_report.md",
+        ):
+            self.assertIn(expected_token, wf_text)
+        try:
+            import yaml  # type: ignore[import-untyped]
+        except ImportError:
+            yaml = None
+        if yaml is not None:
+            parsed_wf = yaml.safe_load(wf_text)
+            self.assertIsInstance(parsed_wf, dict)
+            job_cfg = parsed_wf["jobs"]["readiness-evaluation"]
+            self.assertEqual(job_cfg["timeout-minutes"], timeout_mins)
 
         sample_ci = REPO_ROOT / ".github" / "workflows" / "ci_cd_pipeline.yml"
         sample_text = sample_ci.read_text(encoding="utf-8")
         self.assertIn("test_readiness_evaluation.py", sample_text)
         smoke_section = sample_text.split("Run Multi-Source Ingestion Pipeline Smoke Test", 1)[1]
         self.assertNotIn("--download", smoke_section)
+
+    def test_published_readiness_evidence_and_report_consistency(self) -> None:
+        """Issue #116 published JSON evidence bundle & report links match concrete 5-source Run 1 == Run 2."""
+        docs_dir = PIPELINE_ROOT / "documents"
+        evidence_dir = docs_dir / "readiness_evidence"
+        report_md = docs_dir / "FIVE_SOURCE_READINESS_REPORT.md"
+        self.assertTrue(report_md.is_file())
+        md_text = report_md.read_text(encoding="utf-8")
+
+        expected_files = (
+            "readiness_report.json",
+            "run_1_run_manifest.json",
+            "run_2_run_manifest.json",
+            "run_1_quality_report.json",
+            "run_2_quality_report.json",
+        )
+        loaded: dict[str, dict] = {}
+        for fname in expected_files:
+            fpath = evidence_dir / fname
+            self.assertTrue(fpath.is_file(), f"Missing committed evidence artifact: {fpath}")
+            self.assertIn(fname, md_text, f"Report must link/reference {fname}")
+            raw_text = fpath.read_text(encoding="utf-8")
+            self.assertNotIn("/home/", raw_text, f"Privacy breach: '/home/' path found in {fname}")
+            loaded[fname] = json.loads(raw_text)
+
+        rr = loaded["readiness_report.json"]
+        self.assertEqual(rr.get("status"), "PASSED")
+        self.assertEqual(rr.get("mode"), "full_scale_production")
+        self.assertIs(rr.get("integration_ready"), True)
+        self.assertIs(rr.get("determinism", {}).get("verified"), True)
+        self.assertIs(rr.get("pin_verification", {}).get("pin_mismatch_detected"), False)
+        self.assertTrue(rr.get("domain_checks", {}).get("all_passed"))
+        self.assertEqual(len(rr.get("domain_checks", {}).get("checks", [])), 13)
+
+        m1 = loaded["run_1_run_manifest.json"]
+        m2 = loaded["run_2_run_manifest.json"]
+        q1 = loaded["run_1_quality_report.json"]
+        q2 = loaded["run_2_quality_report.json"]
+
+        expected_sources = {"wordnet", "gene_ontology", "chebi", "openmath", "conceptnet"}
+        for label, manifest in (("run_1", m1), ("run_2", m2)):
+            self.assertEqual(manifest.get("validation", {}).get("status"), "PASSED")
+            self.assertEqual(set(manifest.get("sources", {}).keys()), expected_sources, label)
+            for src_key in expected_sources:
+                src_entry = manifest["sources"][src_key]
+                art = src_entry.get("artifact", {})
+                self.assertEqual(len(str(art.get("sha256_checksum", ""))), 64, (label, src_key))
+                self.assertTrue(str(src_entry.get("version", "")).strip(), (label, src_key))
+                self.assertTrue(str(art.get("source_version", "")).strip(), (label, src_key))
+                self.assertEqual(src_entry.get("version"), art.get("source_version"), (label, src_key))
+
+        # Run 1 == Run 2 manifest output file SHA-256 digests match across canonical files
+        out1 = {f["filename"]: f["sha256"] for f in m1.get("output_files", [])}
+        out2 = {f["filename"]: f["sha256"] for f in m2.get("output_files", [])}
+        for canonical_name in (
+            "canonical_records.jsonl",
+            "V_CASL_Facts.metta",
+            "V_PropertyWorldKB.metta",
+        ):
+            self.assertIn(canonical_name, out1)
+            self.assertEqual(out1[canonical_name], out2.get(canonical_name), canonical_name)
+            self.assertEqual(
+                out1[canonical_name],
+                rr["determinism"]["files"][canonical_name]["run_1_sha256"],
+                canonical_name,
+            )
+
+        self.assertEqual(q1["summary"]["accepted_facts"], q2["summary"]["accepted_facts"])
+        self.assertEqual(q1["summary"]["unresolved_references"], 0)
+        self.assertEqual(q2["summary"]["unresolved_references"], 0)
 
 
 if __name__ == "__main__":

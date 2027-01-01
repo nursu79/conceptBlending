@@ -13,25 +13,25 @@
     },
     "gene_ontology": {
       "source_uri": "http://current.geneontology.org/ontology/go.obo",
-      "version": "releases/2026-07-26",
+      "version": "releases/2026-11-30",
       "fixture_version": "releases/2026-11-01",
       "license": "CC-BY-4.0",
-      "production_sha256": "d3593751d885ca160b2ab7baf6c7eccd88ca3c4599f79436c674bad661095ff0",
+      "production_sha256": "5fcf9436e68ab1e3056a7e023b35da11c07f982f33cfd2c9c8ed60dd338e576b",
       "fixture_path": "a_quantale_theoretic_approach/v-predicate-extraction-pipeline/fixtures/bioenergetics_sub_go.obo",
       "fixture_byte_size": 2266,
       "fixture_sha256": "1468518799d4bf81ee4f94de13a4ec82d0df1ee2d3b1732dd6c1bc8aee69784a",
-      "notes": "Gene Ontology OBO release pinned by concrete data-version (releases/2026-07-26) and production SHA-256 (36,726,956 bytes)."
+      "notes": "Gene Ontology OBO release pinned by concrete data-version (releases/2026-11-30) and production SHA-256 (36,452,764 bytes)."
     },
     "chebi": {
       "source_uri": "https://ftp.ebi.ac.uk/pub/databases/chebi/ontology/chebi_lite.obo",
       "version": "chebi/258",
       "fixture_version": "releases/2026-11-01",
       "license": "CC-BY-4.0",
-      "production_sha256": "9781e4b1df7139a43a8a7cafacc4432361eec70514aa48594150ad762a6e5408",
+      "production_sha256": "ee66a5e6d0ea3b183a477e062e7de7d6f598e1cc2848751385f956af739a9024",
       "fixture_path": "a_quantale_theoretic_approach/v-predicate-extraction-pipeline/fixtures/phenol_sub_chebi.obo",
       "fixture_byte_size": 2029,
       "fixture_sha256": "f8c39b6dc3ed872f2c15909128a778b3c8f39e34ef59418ec1757047508fb89b",
-      "notes": "ChEBI Lite OBO release pinned by concrete data-version (chebi/258) and production SHA-256 (55,509,912 bytes)."
+      "notes": "ChEBI Lite OBO release pinned by concrete data-version (chebi/258, 17:12:2026 build) and production SHA-256 (55,513,750 bytes)."
     },
     "openmath": {
       "source_uri": "https://www.openmath.org/cd/group1.ocd",

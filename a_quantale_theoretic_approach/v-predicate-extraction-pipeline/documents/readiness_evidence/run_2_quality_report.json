@@ -1,0 +1,293 @@
+{
+  "adapters": {
+    "chebi": {
+      "accepted_facts": 1285894,
+      "casl_facts": 410062,
+      "kinds": {
+        "has_predicate": 109454,
+        "has_scoped_property": 218958,
+        "has_sort": 300608,
+        "scoped_property_holds_in": 656874
+      },
+      "origins": {
+        "asserted": 1285894
+      },
+      "perspectives": {
+        "descriptive_property": 109454,
+        "state_lifecycle": 875832,
+        "taxonomic_kind": 300608
+      },
+      "property_world_facts": 875832
+    },
+    "conceptnet": {
+      "accepted_facts": 358712,
+      "casl_facts": 350279,
+      "kinds": {
+        "has_predicate": 120142,
+        "has_scoped_property": 8433,
+        "has_sort": 230137
+      },
+      "origins": {
+        "asserted": 358712
+      },
+      "perspectives": {
+        "behavioral_process": 22677,
+        "causal_prerequisite": 16801,
+        "descriptive_property": 8433,
+        "functional_use": 39790,
+        "spatial_context": 27797,
+        "structural_composition": 13077,
+        "taxonomic_kind": 230137
+      },
+      "property_world_facts": 8433
+    },
+    "gene_ontology": {
+      "accepted_facts": 148965,
+      "casl_facts": 73159,
+      "kinds": {
+        "has_predicate": 16102,
+        "has_scoped_property": 37903,
+        "has_sort": 57057,
+        "scoped_property_holds_in": 37903
+      },
+      "origins": {
+        "asserted": 148965
+      },
+      "perspectives": {
+        "behavioral_process": 24678,
+        "causal_prerequisite": 8144,
+        "functional_use": 10062,
+        "spatial_context": 37903,
+        "structural_composition": 11121,
+        "taxonomic_kind": 57057
+      },
+      "property_world_facts": 75806
+    },
+    "openmath": {
+      "accepted_facts": 80,
+      "casl_facts": 15,
+      "kinds": {
+        "has_axiom": 5,
+        "has_operation": 1,
+        "has_predicate": 3,
+        "has_scoped_property": 13,
+        "has_sort": 2,
+        "operation_signature": 1,
+        "predicate_signature": 3,
+        "scoped_property_holds_in": 52
+      },
+      "origins": {
+        "asserted": 80
+      },
+      "perspectives": {
+        "information_computational": 3,
+        "structural_composition": 71,
+        "taxonomic_kind": 2
+      },
+      "property_world_facts": 65
+    },
+    "wordnet": {
+      "accepted_facts": 689435,
+      "casl_facts": 83491,
+      "kinds": {
+        "has_predicate": 7642,
+        "has_scoped_property": 239237,
+        "has_sort": 75849,
+        "scoped_property_holds_in": 366707
+      },
+      "origins": {
+        "asserted": 450198,
+        "generated": 239237
+      },
+      "perspectives": {
+        "functional_use": 605944,
+        "structural_composition": 7642,
+        "taxonomic_kind": 75849
+      },
+      "property_world_facts": 605944
+    }
+  },
+  "casl_elements": {
+    "classified_perspective": 0,
+    "has_axiom": 5,
+    "has_operation": 1,
+    "has_predicate": 253343,
+    "has_sort": 663653,
+    "operation_signature": 1,
+    "perspective_match": 0,
+    "predicate_signature": 3,
+    "subperspective": 0,
+    "total": 917006
+  },
+  "contract_version": "v-predicate/1",
+  "cross_perspective_mappings": {
+    "cross_perspective_count": 37903,
+    "equal_perspective_count": 1023633,
+    "pairs": {
+      "behavioral_process->spatial_context": 23758,
+      "functional_use->functional_use": 366707,
+      "functional_use->spatial_context": 10062,
+      "state_lifecycle->state_lifecycle": 656874,
+      "structural_composition->spatial_context": 4083,
+      "structural_composition->structural_composition": 52
+    },
+    "total_property_world_mappings": 1061536
+  },
+  "origin_coverage": {
+    "asserted": 2243849,
+    "generated": 239237
+  },
+  "parity_checks": {
+    "checked": false,
+    "jsonl_only_count": 0,
+    "malformed_jsonl_lines": 0,
+    "malformed_metta_lines": 0,
+    "manifest_errors": [],
+    "metta_only_count": 0
+  },
+  "perspective_distribution": {
+    "behavioral_process": 47355,
+    "causal_prerequisite": 24945,
+    "descriptive_property": 117887,
+    "functional_use": 655796,
+    "information_computational": 3,
+    "spatial_context": 65700,
+    "state_lifecycle": 875832,
+    "structural_composition": 31911,
+    "taxonomic_kind": 663653
+  },
+  "property_world_mappings": {
+    "has_scoped_property": 504544,
+    "perspective_match": 0,
+    "scoped_property_holds_in": 1061536,
+    "total": 1566080
+  },
+  "provenance_coverage": {
+    "by_source": {
+      "chebi": 1285894,
+      "conceptnet": 358712,
+      "gene_ontology": 148965,
+      "openmath": 80,
+      "wordnet": 689435
+    },
+    "complete_records": 2483086,
+    "missing_or_invalid_records": 0
+  },
+  "relation_coverage": {
+    "by_kind": {
+      "has_axiom": 5,
+      "has_operation": 1,
+      "has_predicate": 253343,
+      "has_scoped_property": 504544,
+      "has_sort": 663653,
+      "operation_signature": 1,
+      "predicate_signature": 3,
+      "scoped_property_holds_in": 1061536
+    },
+    "distinct_predicate_heads": 24,
+    "predicate_head_limit": 256,
+    "predicate_head_policy": "top_k_by_frequency_desc_head_asc",
+    "predicate_heads": {
+      "at_location": 27797,
+      "bfo_0000051": 4126,
+      "capable_of": 22677,
+      "causes": 16801,
+      "ends_during": 1,
+      "happens_during": 13,
+      "has_part": 734,
+      "is_commutative": 1,
+      "is_normal": 1,
+      "is_subgroup": 1,
+      "negatively_regulates": 2614,
+      "occurs_in": 172,
+      "part_of": 27757,
+      "positively_regulates": 2613,
+      "regulates": 2917,
+      "ro_0000087": 59176,
+      "ro_0018033": 8822,
+      "ro_0018034": 8742,
+      "ro_0018036": 1975,
+      "ro_0018037": 1305,
+      "ro_0018038": 20626,
+      "ro_0018039": 2820,
+      "ro_0018040": 1862,
+      "used_for": 39790
+    },
+    "predicate_heads_truncated": false
+  },
+  "report_version": "quality-report/1",
+  "source_lineage": {
+    "chebi": {
+      "byte_size": 55513750,
+      "license": "CC-BY-4.0",
+      "provenance_type": "cached",
+      "sha256_checksum": "ee66a5e6d0ea3b183a477e062e7de7d6f598e1cc2848751385f956af739a9024",
+      "source_name": "chebi",
+      "uri": "https://ftp.ebi.ac.uk/pub/databases/chebi/ontology/chebi_lite.obo",
+      "version": "chebi/258"
+    },
+    "conceptnet": {
+      "byte_size": 497963447,
+      "license": "CC-BY-SA-4.0",
+      "provenance_type": "cached",
+      "sha256_checksum": "accd65fe94038584295574ddc26e1500c1919c8c4532bf771811cafd0948af7e",
+      "source_name": "conceptnet",
+      "uri": "https://s3.amazonaws.com/conceptnet/downloads/2019/edges/conceptnet-assertions-5.7.0.csv.gz",
+      "version": "5.7.0"
+    },
+    "gene_ontology": {
+      "byte_size": 36452764,
+      "license": "CC-BY-4.0",
+      "provenance_type": "cached",
+      "sha256_checksum": "5fcf9436e68ab1e3056a7e023b35da11c07f982f33cfd2c9c8ed60dd338e576b",
+      "source_name": "gene_ontology",
+      "uri": "http://current.geneontology.org/ontology/go.obo",
+      "version": "releases/2026-11-30"
+    },
+    "openmath": {
+      "byte_size": 16459,
+      "license": "OpenMath-2.0",
+      "provenance_type": "cached",
+      "sha256_checksum": "ca83cbb31291be094651a78122a302db38e0c37f9c1b93cd174ef3581f11357b",
+      "source_name": "openmath",
+      "uri": "https://www.openmath.org/cd/group1.ocd",
+      "version": "2.0"
+    },
+    "wordnet": {
+      "byte_size": 10775600,
+      "license": "WordNet-3.0",
+      "provenance_type": "cached",
+      "sha256_checksum": "cbda5ea6eef7f36a97a43d4a75f85e07fccbb4f23657d27b4ccbc93e2646ab59",
+      "source_name": "wordnet",
+      "uri": "https://raw.githubusercontent.com/nltk/nltk_data/gh-pages/packages/corpora/wordnet.zip",
+      "version": "3.0"
+    }
+  },
+  "stale_snapshot_checks": {
+    "checked_sources": 5,
+    "stale_snapshot_detected": false,
+    "stale_sources": []
+  },
+  "summary": {
+    "accepted_facts": 2483086,
+    "duplicate_conflicts": 0,
+    "duplicates_deduplicated": 1,
+    "rejected_facts": 0,
+    "stale_sources_count": 0,
+    "unresolved_references": 0
+  },
+  "truth_value_audit": {
+    "count": 2483086,
+    "max_confidence": 1.0,
+    "max_strength": 1.0,
+    "mean_confidence": 0.829367,
+    "mean_strength": 0.772735,
+    "min_confidence": 0.55,
+    "min_strength": 0.1
+  },
+  "validation": {
+    "error_count": 0,
+    "errors": [],
+    "status": "PASSED"
+  }
+}

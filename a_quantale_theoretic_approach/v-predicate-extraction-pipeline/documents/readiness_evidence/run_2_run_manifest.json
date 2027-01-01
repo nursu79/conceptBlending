@@ -1,0 +1,181 @@
+{
+  "contract_version": "v-predicate/1",
+  "pipeline_version": "1.0.0",
+  "generation": "readiness-run-2-e9598fca",
+  "generated_at": "2027-01-01T12:07:27.065184+00:00",
+  "validation": {
+    "status": "PASSED",
+    "error_count": 0
+  },
+  "summary": {
+    "total_facts_emitted": 2483086,
+    "total_casl_facts": 917006,
+    "total_property_world_facts": 1566080,
+    "total_jsonl_facts": 2483086,
+    "sources_count": 5
+  },
+  "quality_summary": {
+    "accepted_facts": 2483086,
+    "rejected_facts": 0,
+    "duplicates_deduplicated": 1,
+    "duplicate_conflicts": 0,
+    "unresolved_references": 0,
+    "stale_sources_count": 0
+  },
+  "sources": {
+    "wordnet": {
+      "source_name": "wordnet",
+      "version": "3.0",
+      "license": "WordNet-3.0",
+      "uri": "https://raw.githubusercontent.com/nltk/nltk_data/gh-pages/packages/corpora/wordnet.zip",
+      "artifact": {
+        "local_path": "/var/tmp/readiness_full_cache/wordnet/wordnet.zip",
+        "source_uri": "https://raw.githubusercontent.com/nltk/nltk_data/gh-pages/packages/corpora/wordnet.zip",
+        "source_version": "3.0",
+        "license": "WordNet-3.0",
+        "retrieval_time": "2027-01-01T09:25:29.526444+00:00",
+        "byte_size": 10775600,
+        "sha256_checksum": "cbda5ea6eef7f36a97a43d4a75f85e07fccbb4f23657d27b4ccbc93e2646ab59",
+        "provenance_type": "cached"
+      },
+      "facts_emitted": 689435,
+      "casl_facts": 83491,
+      "property_world_facts": 605944,
+      "jsonl_facts": 689435,
+      "raw_records": 689436,
+      "normalized_records": 689435
+    },
+    "gene_ontology": {
+      "source_name": "gene_ontology",
+      "version": "releases/2026-11-30",
+      "license": "CC-BY-4.0",
+      "uri": "http://current.geneontology.org/ontology/go.obo",
+      "artifact": {
+        "local_path": "/var/tmp/readiness_full_cache/gene_ontology/go.obo",
+        "source_uri": "http://current.geneontology.org/ontology/go.obo",
+        "source_version": "releases/2026-11-30",
+        "license": "CC-BY-4.0",
+        "retrieval_time": "2027-01-01T09:29:16.870383+00:00",
+        "byte_size": 36452764,
+        "sha256_checksum": "5fcf9436e68ab1e3056a7e023b35da11c07f982f33cfd2c9c8ed60dd338e576b",
+        "provenance_type": "cached"
+      },
+      "facts_emitted": 148965,
+      "casl_facts": 73159,
+      "property_world_facts": 75806,
+      "jsonl_facts": 148965,
+      "raw_records": 148965,
+      "normalized_records": 148965
+    },
+    "chebi": {
+      "source_name": "chebi",
+      "version": "chebi/258",
+      "license": "CC-BY-4.0",
+      "uri": "https://ftp.ebi.ac.uk/pub/databases/chebi/ontology/chebi_lite.obo",
+      "artifact": {
+        "local_path": "/var/tmp/readiness_full_cache/chebi/chebi_lite.obo",
+        "source_uri": "https://ftp.ebi.ac.uk/pub/databases/chebi/ontology/chebi_lite.obo",
+        "source_version": "chebi/258",
+        "license": "CC-BY-4.0",
+        "retrieval_time": "2027-01-01T10:47:33.623676+00:00",
+        "byte_size": 55513750,
+        "sha256_checksum": "ee66a5e6d0ea3b183a477e062e7de7d6f598e1cc2848751385f956af739a9024",
+        "provenance_type": "cached"
+      },
+      "facts_emitted": 1285894,
+      "casl_facts": 410062,
+      "property_world_facts": 875832,
+      "jsonl_facts": 1285894,
+      "raw_records": 1285894,
+      "normalized_records": 1285894
+    },
+    "openmath": {
+      "source_name": "openmath",
+      "version": "2.0",
+      "license": "OpenMath-2.0",
+      "uri": "https://www.openmath.org/cd/group1.ocd",
+      "artifact": {
+        "local_path": "/var/tmp/readiness_full_cache/openmath/group1.ocd",
+        "source_uri": "https://www.openmath.org/cd/group1.ocd",
+        "source_version": "2.0",
+        "license": "OpenMath-2.0",
+        "retrieval_time": "2027-01-01T09:29:39.081080+00:00",
+        "byte_size": 16459,
+        "sha256_checksum": "ca83cbb31291be094651a78122a302db38e0c37f9c1b93cd174ef3581f11357b",
+        "provenance_type": "cached"
+      },
+      "facts_emitted": 80,
+      "casl_facts": 15,
+      "property_world_facts": 65,
+      "jsonl_facts": 80,
+      "raw_records": 80,
+      "normalized_records": 80
+    },
+    "conceptnet": {
+      "source_name": "conceptnet",
+      "version": "5.7.0",
+      "license": "CC-BY-SA-4.0",
+      "uri": "https://s3.amazonaws.com/conceptnet/downloads/2019/edges/conceptnet-assertions-5.7.0.csv.gz",
+      "artifact": {
+        "local_path": "/var/tmp/readiness_full_cache/conceptnet/conceptnet-assertions-5.7.0.csv.gz",
+        "source_uri": "https://s3.amazonaws.com/conceptnet/downloads/2019/edges/conceptnet-assertions-5.7.0.csv.gz",
+        "source_version": "5.7.0",
+        "license": "CC-BY-SA-4.0",
+        "retrieval_time": "2027-01-01T11:02:31.942498+00:00",
+        "byte_size": 497963447,
+        "sha256_checksum": "accd65fe94038584295574ddc26e1500c1919c8c4532bf771811cafd0948af7e",
+        "provenance_type": "cached"
+      },
+      "facts_emitted": 358712,
+      "casl_facts": 350279,
+      "property_world_facts": 8433,
+      "jsonl_facts": 358712,
+      "raw_records": 358712,
+      "normalized_records": 358712
+    }
+  },
+  "output_files": [
+    {
+      "filename": "canonical_records.jsonl",
+      "path": "/var/tmp/readiness_full_eval/run_2/generations/readiness-run-2-e9598fca/canonical_records.jsonl",
+      "size_bytes": 1480162676,
+      "sha256": "0d994ab4e66147e9dd9249d7c9f6fe34f3748ce0be9979835f3dfc67f948e375"
+    },
+    {
+      "filename": "canonical_facts.jsonl",
+      "path": "/var/tmp/readiness_full_eval/run_2/generations/readiness-run-2-e9598fca/canonical_facts.jsonl",
+      "size_bytes": 1480162676,
+      "sha256": "0d994ab4e66147e9dd9249d7c9f6fe34f3748ce0be9979835f3dfc67f948e375"
+    },
+    {
+      "filename": "V_CASL_Facts.metta",
+      "path": "/var/tmp/readiness_full_eval/run_2/generations/readiness-run-2-e9598fca/V_CASL_Facts.metta",
+      "size_bytes": 404981005,
+      "sha256": "c43bf0a2046e104060260ad80363fd317ae1de197f55780099ee0ed357aeb9e2"
+    },
+    {
+      "filename": "V_PropertyWorldKB.metta",
+      "path": "/var/tmp/readiness_full_eval/run_2/generations/readiness-run-2-e9598fca/V_PropertyWorldKB.metta",
+      "size_bytes": 740832446,
+      "sha256": "43ee8dcbd7548300db430a9f851e9e897654cb09b67c44089563e762d87645ba"
+    },
+    {
+      "filename": "AlgebraicSpecificationKB.metta",
+      "path": "/var/tmp/readiness_full_eval/run_2/generations/readiness-run-2-e9598fca/AlgebraicSpecificationKB.metta",
+      "size_bytes": 404981005,
+      "sha256": "c43bf0a2046e104060260ad80363fd317ae1de197f55780099ee0ed357aeb9e2"
+    },
+    {
+      "filename": "PropertyWorldKB.metta",
+      "path": "/var/tmp/readiness_full_eval/run_2/generations/readiness-run-2-e9598fca/PropertyWorldKB.metta",
+      "size_bytes": 740832446,
+      "sha256": "43ee8dcbd7548300db430a9f851e9e897654cb09b67c44089563e762d87645ba"
+    },
+    {
+      "filename": "quality_report.json",
+      "path": "/var/tmp/readiness_full_eval/run_2/generations/readiness-run-2-e9598fca/quality_report.json",
+      "size_bytes": 8233,
+      "sha256": "be223ec303758226fe7055c58df4f4d1224df4a364bbec512441a821bff948e5"
+    }
+  ]
+}
